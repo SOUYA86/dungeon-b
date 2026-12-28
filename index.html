@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Added to a phone's home screen, the game opens as an app of its own, with no address bar (the only way an
+         iPhone's browsers give a page the whole screen; Android also has the 全画面 button, main.ts). -->
+    <meta name="theme-color" content="#121218" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="ダンジョンB" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>不思議のダンジョン試作B</title>
+    <!-- (dark from the first moment, before any of the styles have come) -->
+    <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#121218}</style>
+    <!-- (the dev server's trap lab, ?lab=traps -- main.ts, trapLab.ts -- keeps its run apart from the game's; set before
+         the game's scripts read it) -->
+    <script>if (/[?&]lab=traps(&|$)/.test(location.search)) document.documentElement.dataset.saveSlot = 'lab-traps';</script>
+    <script type="module" crossorigin src="./assets/index-B-8l2yJ0.js"></script>
+  </head>
+  <body>
+    <!-- Shown from the first moment until the game is up (main.ts takes it away): its styles are here, as style.css
+         comes later. The flames are OpeningArt.ts's. -->
+    <div id="loading" role="status">
+      <style>#loading{z-index:90;color:#f0e6c8;background:radial-gradient(circle at 50% 42%,#2e2018,#121218 60%);flex-direction:column;justify-content:center;align-items:center;gap:18px;font:15px/1.6 Segoe UI,system-ui,sans-serif;transition:opacity .3s;display:flex;position:fixed;inset:0}#loading.done{opacity:0;pointer-events:none}#loading-torch{width:42px;height:96px;position:relative}#loading-torch svg{opacity:0;width:42px;height:54px;animation:.36s step-end infinite loading-flame;position:absolute;top:0;left:0}#loading-torch svg:nth-child(2){animation-delay:.12s}#loading-torch svg:nth-child(3){animation-delay:.24s}#loading-torch i{box-sizing:border-box;background:linear-gradient(90deg,#8a5a30 33%,#6a4222 33% 66%,#4a2c16 66%);border-top:6px solid #5a5a68;width:18px;height:42px;position:absolute;top:54px;left:12px}#loading p{letter-spacing:.16em;margin:0}#loading p span{animation:1.2s step-end infinite loading-dot}#loading p span:nth-child(2){animation-delay:.2s}#loading p span:nth-child(3){animation-delay:.4s}#loading small{left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));text-align:center;color:#a8a8b8;opacity:0;font-size:12px;animation:.5s 15s forwards loading-late;position:absolute}@keyframes loading-flame{0%{opacity:1}33.4%{opacity:0}}@keyframes loading-dot{0%{opacity:1}60%{opacity:0}}@keyframes loading-late{to{opacity:1}}@media (prefers-reduced-motion:reduce){#loading-torch svg,#loading p span{animation:none}#loading-torch svg:first-child{opacity:1}}</style>
+      <div id="loading-torch" aria-hidden="true">
+          <svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path fill="#c03a10" d="M0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM2 8h3v1h-3z" /><path fill="#ff8a20" d="M2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM1 6h2v1h-2zM4 6h2v1h-2zM2 7h3v1h-3z" /><path fill="#ffd860" d="M3 0h1v1h-1zM2 1h2v1h-2zM3 2h1v1h-1zM2 3h2v1h-2zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1z" /><path fill="#fff8d8" d="M3 4h1v1h-1zM3 5h1v1h-1z" /></svg>
+          <svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path fill="#c03a10" d="M0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM2 8h3v1h-3z" /><path fill="#ff8a20" d="M2 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM1 6h2v1h-2zM5 6h1v1h-1zM2 7h3v1h-3z" /><path fill="#ffd860" d="M3 0h1v1h-1zM3 1h2v1h-2zM3 2h1v1h-1zM3 3h2v1h-2zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM3 6h2v1h-2z" /><path fill="#fff8d8" d="M3 4h1v1h-1zM3 5h1v1h-1z" /></svg>
+          <svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path fill="#c03a10" d="M0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM2 8h3v1h-3z" /><path fill="#ff8a20" d="M1 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM1 6h3v1h-3zM5 6h1v1h-1zM2 7h3v1h-3z" /><path fill="#ffd860" d="M2 0h1v1h-1zM2 1h2v1h-2zM2 2h2v1h-2zM2 3h2v1h-2zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h2v1h-2zM4 6h1v1h-1z" /><path fill="#fff8d8" d="M3 4h1v1h-1zM4 5h1v1h-1z" /></svg>
+          <i></i>
+      </div>
+      <p>読み込み中<span>.</span><span>.</span><span>.</span></p>
+      <small>時間がかかっています。進まないときは、ページを開き直してください。</small>
+    </div>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2HxJapC.css">
+    <div id="app">
+      <div id="game-container">
+        <div id="left-col">
+        <div id="sticky-stack">
+        <div id="map-area">
+          <canvas id="game-canvas"></canvas>
+          <div id="danger-veil" aria-hidden="true"></div>
+          <div id="danger-badge" role="status" hidden></div>
+          <button id="map-toggle" type="button" title="踏破した範囲の地図を重ねる/消す (m)">地図</button>
+          <button id="sfc-toggle" type="button" title="BGMをスーパーファミコン風(標準)とオーケストラで切り替える">SFC</button>
+          <button id="pad-toggle" type="button" title="画面のタップ操作と、十字キーとボタンの操作を切り替える">パッド</button>
+          <button id="fps-toggle" type="button" title="動いている間に絵を描く回数を変える(1秒に60→40→30回)。少ないほど本体が熱くなりにくい">画面 30</button>
+          <button id="speed-toggle" type="button" title="歩く速さを変える(押すたびに とても遅い→遅い→ふつう→速い→とても速い)">速さ ふつう</button>
+          <button id="dpad-mode" type="button" title="十字キーを、触れたところから滑らせて動かすフリック操作に切り替える(もう一度で戻す)" hidden>十字</button>
+          <button id="full-toggle" type="button" title="アドレスバーなどを消して画面いっぱいにする(もう一度で戻す)" hidden>全画面</button>
+          <div id="tutorial" hidden>
+            <div id="tutorial-head">
+              <span id="tutorial-count"></span>
+              <b id="tutorial-title"></b>
+              <button id="tutorial-quit" type="button" title="チュートリアルをやめてタイトルに戻る">やめる</button>
+            </div>
+            <p id="tutorial-text"></p>
+          </div>
+          <div id="ask" hidden>
+            <p id="ask-text"></p>
+            <div id="ask-buttons">
+              <button id="ask-yes" type="button">はい</button>
+              <button id="ask-no" type="button">いいえ</button>
+            </div>
+          </div>
+          <div id="map-hud">
+            <span class="hud-item"><span class="hud-label">称号</span><span id="level-text" class="hud-value">0</span></span>
+            <span class="hud-item"><span class="hud-label">階</span><span id="floor-text" class="hud-value">1</span></span>
+            <span class="hud-item">
+              <span class="hud-label">HP</span>
+              <span class="bar hud-bar"><span id="hp-fill" class="bar-fill"></span></span>
+              <span id="hp-text" class="hud-value">--/--</span>
+            </span>
+            <span class="hud-item">
+              <span class="hud-label">満腹</span>
+              <span class="bar hud-bar"><span id="satiety-fill" class="bar-fill satiety"></span></span>
+              <span id="satiety-text" class="hud-value">--/--</span>
+            </span>
+          </div>
+        </div>
+        <div id="message-panel" title="タップでメッセージ履歴を開く (p)">
+          <ul id="message-list"></ul>
+          <button id="history-open" type="button" tabindex="-1">履歴</button>
+          <div id="aim-bar" hidden>
+            <span id="aim-text"></span>
+            <span id="aim-buttons">
+              <button type="button" data-aim="prev" title="前の相手 (←, Shift+Tab)">◀</button>
+              <button type="button" data-aim="next" title="次の相手 (→, Tab)">▶</button>
+              <button type="button" data-aim="fire" id="aim-fire" class="primary" title="この相手に (Enter)">使う</button>
+              <button type="button" data-aim="cancel" title="やめる (Esc)">やめる</button>
+            </span>
+          </div>
+        </div>
+        <div id="pad" hidden>
+          <div id="pad-dpad" aria-label="十字キー">
+            <span data-dir="-1,-1">◤</span><span data-dir="0,-1">▲</span><span data-dir="1,-1">◥</span>
+            <span data-dir="-1,0">◀</span><span class="hub"></span><span data-dir="1,0">▶</span>
+            <span data-dir="-1,1">◣</span><span data-dir="0,1">▼</span><span data-dir="1,1">◢</span>
+          </div>
+          <button id="pad-diag" type="button" title="押すと斜めにしか進まない(もう一度で戻る)">斜め</button>
+          <div id="pad-buttons">
+            <button type="button" data-btn="X" class="pad-btn"><b>X</b><small>道具</small></button>
+            <button type="button" id="pad-menu-open" title="図鑑・称号・記録・設定・最初から・タイトルへ">メニュー</button>
+            <button type="button" data-btn="Y" class="pad-btn"><b>Y</b><small>向き</small></button>
+            <button type="button" data-btn="A" class="pad-btn"><b>A</b><small>攻撃・決定</small></button>
+            <button type="button" data-btn="B" class="pad-btn"><b>B</b><small>戻る<br />ダッシュ</small></button>
+            <button type="button" data-btn="W" class="pad-btn pad-btn-small" title="1ターン待つ（A+B同時押しでも）"><small>足踏み</small></button>
+          </div>
+        </div>
+        </div>
+        </div>
+        <div id="sidebar">
+          <section class="stat-block" id="equipment-block">
+            <h2>装備</h2>
+            <div class="equip-row">
+              <span class="stat-label">武器</span>
+              <div class="equip-body">
+                <span id="weapon-text" class="stat-value">(なし)</span>
+                <div id="weapon-info" class="equip-info"></div>
+              </div>
+            </div>
+            <div class="equip-row">
+              <span class="stat-label">防具</span>
+              <div class="equip-body">
+                <span id="armor-text" class="stat-value">(なし)</span>
+                <div id="armor-info" class="equip-info"></div>
+              </div>
+            </div>
+          </section>
+          <section class="stat-block" id="inventory-block">
+            <h2>
+              <span>持ち物 <span id="gold-text" class="gold" title="所持金">0G</span> <span class="sub">（タップで詳細、もう一度で使う）</span></span>
+              <button id="sort-items" type="button" title="種類ごとに並べ替える (o)">整頓</button>
+            </h2>
+            <ul id="inventory-list"></ul>
+          </section>
+          <section class="stat-block" id="records-block">
+            <h2>記録 <span class="sub">（冒険は自動で保存されます）</span></h2>
+            <ol id="records-list"></ol>
+          </section>
+          <section class="stat-block" id="title-block">
+            <h2>称号 <span id="title-count"></span></h2>
+            <div id="title-next"></div>
+            <details id="title-details">
+              <summary>称号一覧を見る</summary>
+              <div id="title-list"></div>
+            </details>
+          </section>
+      <p id="help-text">
+        移動: 矢印キー / hjkl / yubn（押し続けると歩き続け、敵が見えたり足元に何かあると止まる）　ダッシュ: Shift＋移動キー（拾わずに走る）　攻撃・話す: z / Space / Enter（向いている方向へ。敵がいなくても素振りして罠を見つける）　向き変え: f のあと移動キー（もう一度 f で隣の敵の方を向く、Esc で終わり）　足踏み: s / .　道具: i か c で道具欄（文字キーで選ぶ、x / Esc で戻る。足元の物もここから拾う・使う・投げる）　置く: d → 文字キー　交換: e → 文字キー　投げる: t → 文字キー　拾う / 降りる: g / &gt;　狙う相手: 杖や投げる物の届く敵が2体以上見えている時は、相手を選ぶ（敵をタップ・クリックでその敵へ / Tab・矢印キーで切り替えて Enter / 数字キー / Esc でやめる）　持ち物の整頓: o　メッセージ履歴: p　はい / いいえ: y / n　やり直す: Enter
+      </p>
+      <div id="footer-buttons">
+        <button id="open-book" type="button" title="これまでに出会った敵、見つけたアイテムとルーン">図鑑</button>
+        <button id="to-title" type="button" title="タイトル画面に戻る（冒険は保存されたまま）">タイトルへ</button>
+        <button id="new-game" type="button" title="今の冒険を捨てて最初から始める">最初から</button>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div id="title-screen" hidden>
+      <div id="title-box" role="dialog" aria-modal="true" aria-labelledby="title-name">
+        <svg id="title-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="6" fill="#1c1c28" stroke="#4a4a66" stroke-width="2" />
+          <path d="M12 50h10v-8h10v-8h10v-8h10v-8" fill="none" stroke="#e8c870" stroke-width="4" stroke-linejoin="round" />
+          <path d="M12 50h40" stroke="#6a6a88" stroke-width="2" />
+        </svg>
+        <h1 id="title-name">不思議のダンジョン<small>試作B</small></h1>
+        <p id="title-note" hidden></p>
+        <div id="title-menu">
+          <button id="title-continue" type="button" hidden>つづきから<small id="title-continue-info"></small></button>
+          <button id="title-new" type="button">はじめから<small>1階から冒険を始める</small></button>
+          <button id="title-tutorial" type="button">チュートリアル<small>操作とルールを、部屋ごとに練習する</small></button>
+          <button id="title-book" type="button">図鑑<small>これまでに出会った敵、見つけたアイテムとルーン</small></button>
+          <button id="title-opening" type="button">オープニング<small>冒険が始まるまでの物語を見る</small></button>
+        </div>
+        <div id="title-confirm" hidden>
+          <p id="title-confirm-text"></p>
+          <div id="title-confirm-buttons">
+            <button id="title-confirm-yes" type="button">捨てて始める</button>
+            <button id="title-confirm-no" type="button">やめる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="opening" hidden role="dialog" aria-modal="true" aria-label="オープニング">
+      <div id="opening-box">
+        <canvas id="opening-stage"></canvas>
+        <p id="opening-text" aria-live="polite"></p>
+        <div id="opening-foot">
+          <span id="opening-count"></span>
+          <span id="opening-more" hidden>▼</span>
+          <button id="opening-skip" type="button">スキップ</button>
+        </div>
+      </div>
+    </div>
+    <div id="book" hidden>
+      <div id="book-box" role="dialog" aria-modal="true" aria-labelledby="book-title">
+        <div id="book-head">
+          <h2 id="book-title">図鑑</h2>
+          <span id="book-count"></span>
+          <button id="book-close" type="button" title="閉じる (Esc)">閉じる</button>
+        </div>
+        <div id="book-tabs" role="tablist">
+          <button type="button" role="tab" data-tab="monsters">敵<small></small></button>
+          <button type="button" role="tab" data-tab="items">アイテム<small></small></button>
+          <button type="button" role="tab" data-tab="runes">ルーン<small></small></button>
+        </div>
+        <div id="book-grid"></div>
+        <p id="book-help">十字キー・矢印で選ぶ　A・Enterでくわしく　B・Escで戻る　X・Yで見出しを切り替え</p>
+        <div id="book-detail" hidden>
+          <button id="book-back" type="button">◀ 一覧へ</button>
+        </div>
+      </div>
+    </div>
+    <div id="game-menu" hidden>
+      <div id="game-menu-box" role="dialog" aria-modal="true" aria-labelledby="game-menu-title">
+        <div id="game-menu-head">
+          <button id="menu-back" type="button" hidden>◀ 戻る</button>
+          <h2 id="game-menu-title">メニュー</h2>
+          <button id="menu-close" type="button" title="閉じる (Esc)">閉じる</button>
+        </div>
+        <div id="menu-main" class="menu-page">
+          <button type="button" data-go="book">図鑑<small>出会った敵、見つけたアイテムとルーン</small></button>
+          <button type="button" data-go="titles">称号<small>手に入れた称号と、次の称号</small></button>
+          <button type="button" data-go="records">記録<small>これまでの冒険の結果</small></button>
+          <button type="button" data-go="settings">設定<small>BGM・歩く速さ・画面の動き・地図・十字キー・全画面</small></button>
+          <button type="button" data-go="new">最初から<small>今の冒険を捨てて、1階から始める</small></button>
+          <button type="button" data-go="title">タイトルへ戻る<small>冒険は保存されたまま</small></button>
+        </div>
+        <div id="menu-titles" class="menu-page" hidden></div>
+        <div id="menu-records" class="menu-page" hidden></div>
+        <div id="menu-settings" class="menu-page" hidden>
+          <div class="menu-setting" data-for="sfc-toggle"><span>スーパーファミコン風のBGM<small>オフでオーケストラ</small></span></div>
+          <div class="menu-setting" data-for="speed-toggle"><span>歩く速さ<small>押すたびに変わる（とても遅い〜とても速い）</small></span></div>
+          <div class="menu-setting" data-for="fps-toggle"><span>画面の動き<small>ふつうは30回／秒。なめらか（60回）にするほど本体が熱くなりやすい</small></span></div>
+          <div class="menu-setting" data-for="map-toggle"><span>踏破した範囲の地図を重ねる<small>m キーでも</small></span></div>
+          <div class="menu-setting" data-for="dpad-mode"><span>十字キーをフリック操作にする<small>触れたところから滑らせた向きへ進む</small></span></div>
+          <div class="menu-setting" data-for="full-toggle"><span>全画面にする<small>アドレスバーなどを消す</small></span></div>
+          <div class="menu-setting" data-for="pad-toggle"><span>十字キーとボタンを出す<small>オフで画面のタップとキーボードの操作</small></span></div>
+        </div>
+      </div>
+    </div>
+    <div id="history" hidden>
+      <div id="history-box" role="dialog" aria-modal="true" aria-labelledby="history-title">
+        <div id="history-head">
+          <h2 id="history-title">メッセージ履歴 <span class="sub">（新しいものが下）</span></h2>
+          <button id="history-close" type="button" title="閉じる (Esc / p)">閉じる</button>
+        </div>
+        <ol id="history-list" tabindex="-1"></ol>
+      </div>
+    </div>
+    <div id="offer" hidden>
+      <div id="offer-box" role="dialog" aria-modal="true" aria-labelledby="offer-title">
+        <h2 id="offer-title">追いつかれた！</h2>
+        <p id="offer-text"></p>
+        <div id="offer-buttons">
+          <button id="offer-pay" type="button">払う (y)</button>
+          <button id="offer-refuse" type="button">払わない (n)</button>
+        </div>
+      </div>
+    </div>
+    <div id="town" hidden>
+      <div id="town-box" role="dialog" aria-modal="true" aria-labelledby="town-title">
+        <canvas id="town-scene" width="480" height="150"></canvas>
+        <div id="town-head">
+          <h2 id="town-title">麓の街</h2>
+          <span id="town-points"></span>
+        </div>
+        <p id="town-say"></p>
+        <div id="town-tabs" role="tablist">
+          <button type="button" data-tab="smith" role="tab">鍛冶屋<small>装備</small></button>
+          <button type="button" data-tab="shop" role="tab">道具屋<small>持ち物</small></button>
+          <button type="button" data-tab="elder" role="tab">長老<small>街の称号</small></button>
+        </div>
+        <div id="town-list"></div>
+        <div id="town-foot">
+          <span id="town-cart"></span>
+          <button id="town-go" type="button" title="出発する (Y・f)">出発する</button>
+        </div>
+        <p id="town-help">↑↓で選ぶ　←→で店を切り替え　A・Enterで選ぶ　B・Escで取り消す　Y・fで出発</p>
+      </div>
+    </div>
+    <div id="clear" hidden>
+      <div id="clear-box" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+        <div id="clear-head">
+          <h2 id="clear-title">ダンジョン踏破！</h2>
+          <button id="clear-close" type="button" title="閉じる (Esc)">閉じる</button>
+        </div>
+        <div id="clear-body">
+          <p id="clear-lead"></p>
+          <div id="clear-total">
+            <span id="clear-rank"></span>
+            <span class="clear-total-label">クリア実績</span>
+            <span id="clear-points"></span>
+          </div>
+          <table id="clear-lines"></table>
+          <p id="clear-earned" hidden></p>
+        </div>
+        <div id="clear-foot">
+          <button id="clear-deeper" type="button" title="深層へ進む (Enter)" hidden>深層へ進む</button>
+          <button id="clear-again" type="button" title="新しい冒険を始める">新しい冒険へ</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
